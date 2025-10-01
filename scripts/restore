@@ -39,6 +39,9 @@ ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
 ynh_restore "/etc/systemd/system/$app.service"
 systemctl enable "$app.service" --quiet
 
+mkdir -p "/var/log/$app"
+ynh_restore "/etc/logrotate.d/$app"
+
 yunohost service add "$app" --description="Creat and manage simple web Forms" --log="/var/log/$app/$app.log"
 
 #=================================================

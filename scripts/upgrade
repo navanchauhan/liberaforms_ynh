@@ -37,6 +37,9 @@ ynh_config_add_nginx
 
 ynh_config_add_systemd
 
+# Use logrotate to manage app-specific logfile(s)
+ynh_config_add_logrotate
+
 yunohost service add "$app" --description="Creat and manage simple web Forms" --log="/var/log/$app/$app.log"
 
 #=================================================
@@ -46,7 +49,7 @@ ynh_script_progression "Installing Python dependencies..."
 
 pushd $install_dir
     python3 -m venv $install_dir/venv
-    ynh_hide_warnings $install_dir/venv/bin/pip install --upgrade pip 
+    ynh_hide_warnings $install_dir/venv/bin/pip install --upgrade pip
     ynh_hide_warnings $install_dir/venv/bin/pip install -r ./requirements.txt
 popd
 
